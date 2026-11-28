@@ -8,6 +8,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.util.List;
 
 /** The product grid shown when the app starts. */
@@ -40,7 +41,15 @@ public class CatalogPage extends BasePage {
         // Title and image are siblings in the same card; the image is the tap target.
         By image = AppiumBy.xpath("//*[@resource-id='" + PKG + ":id/titleTV' and @text='"
                 + product.title() + "']/../*[@resource-id='" + PKG + ":id/productIV']");
-        tap(image);
-        return new ProductDetailPage().waitUntilLoaded();
+        // After a scroll the list can still be settling, and the first tap only stops the fling.
+        // Retry the tap a couple of times until the detail screen appears.
+        ProductDetailPage detail = new ProductDetailPage();
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            tap(image);
+            if (detail.isLoaded(Duration.ofSeconds(5))) {
+                return detail;
+            }
+        }
+        return detail.waitUntilLoaded();
     }
 }

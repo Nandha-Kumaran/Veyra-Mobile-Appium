@@ -22,6 +22,10 @@ public class ProductDetailPage extends BasePage {
         return this;
     }
 
+    public boolean isLoaded(java.time.Duration timeout) {
+        return isShown(TITLE, timeout);
+    }
+
     public String title() {
         return textOf(TITLE);
     }

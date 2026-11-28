@@ -7,7 +7,7 @@
     <groupId>com.veyra</groupId>
     <artifactId>veyra-mobile-appium</artifactId>
     <version>1.0.0</version>
-    <name>VEYRA Appium Mobile Demo</name>
+    <name>Veyra Mobile Appium</name>
     <description>Showcase Android test automation framework: Java, Appium, TestNG, page objects, Allure.</description>
 
     <developers>

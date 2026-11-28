@@ -104,7 +104,7 @@ where you can choose the smoke or regression suite. Each run:
 
 1. Installs Java 17, Node.js, Appium and the UiAutomator2 driver
 2. Downloads the latest app release
-3. Boots an Android 13 (API 33) emulator with hardware acceleration, reusing a cached snapshot
+3. Boots an Android 13 (API 33) Pixel 6 emulator with hardware acceleration, reusing a cached snapshot
 4. Starts Appium and runs the suite with the `ci` profile
 5. Uploads the Allure report, TestNG results, failure screenshots and the Appium log as artifacts
 6. Publishes the Allure report to GitHub Pages from `main`

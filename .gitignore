@@ -1,0 +1,8 @@
+target/
+apps/*.apk
+.idea/
+*.iml
+.vscode/
+.DS_Store
+allure-report/
+.allure/

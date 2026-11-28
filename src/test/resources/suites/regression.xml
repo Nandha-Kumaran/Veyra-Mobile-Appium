@@ -1,0 +1,10 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="VEYRA Mobile - Regression" verbose="1">
+    <listeners>
+        <listener class-name="com.veyra.mobile.listeners.RetryTransformer"/>
+    </listeners>
+    <test name="Regression">
+        <groups><run><include name="regression"/></run></groups>
+        <packages><package name="com.veyra.mobile.tests"/></packages>
+    </test>
+</suite>

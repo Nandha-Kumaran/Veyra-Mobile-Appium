@@ -37,7 +37,10 @@ public class CatalogPage extends BasePage {
 
     @Step("Open product \"{product.title}\"")
     public ProductDetailPage openProduct(Product product) {
-        scrollToText(product.title());
+        // UiScrollable hands back the list itself when the text is never found, so confirm
+        // the product's title really is on screen before looking for its image.
+        scrollToText("productRV", product.title());
+        visible(AppiumBy.xpath("//*[@resource-id='" + PKG + ":id/titleTV' and @text='" + product.title() + "']"));
         // Title and image are siblings in the same card; the image is the tap target.
         By image = AppiumBy.xpath("//*[@resource-id='" + PKG + ":id/titleTV' and @text='"
                 + product.title() + "']/../*[@resource-id='" + PKG + ":id/productIV']");

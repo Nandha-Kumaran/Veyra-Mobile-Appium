@@ -77,13 +77,13 @@ public abstract class BasePage {
     protected WebElement scrollToId(String resourceId) {
         return driver.findElement(AppiumBy.androidUIAutomator(
                 "new UiScrollable(new UiSelector().scrollable(true).instance(0))"
-                        + ".scrollIntoView(new UiSelector().resourceId(\"" + PKG + ":id/" + resourceId + "\"))"));
+                + ".scrollIntoView(new UiSelector().resourceId(\"" + PKG + ":id/" + resourceId + "\"))"));
     }
 
-    /** Scrolls the first scrollable container until an element with this exact text is on screen. */
-    protected WebElement scrollToText(String text) {
-        return driver.findElement(AppiumBy.androidUIAutomator(
-                "new UiScrollable(new UiSelector().scrollable(true).instance(0))"
+    /** Scrolls the given container until an element with this exact text is on screen. */
+    protected void scrollToText(String containerResourceId, String text) {
+        driver.findElement(AppiumBy.androidUIAutomator(
+                "new UiScrollable(new UiSelector().resourceId(\"" + PKG + ":id/" + containerResourceId + "\"))"
                         + ".scrollIntoView(new UiSelector().text(\"" + text.replace("\"", "\\\"") + "\"))"));
     }
 

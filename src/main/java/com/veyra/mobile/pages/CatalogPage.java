@@ -6,10 +6,12 @@ import io.appium.java_client.AppiumBy;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.remote.RemoteWebElement;
 
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 
 /** The product grid shown when the app starts. */
 public class CatalogPage extends BasePage {
@@ -37,13 +39,23 @@ public class CatalogPage extends BasePage {
 
     @Step("Open product \"{product.title}\"")
     public ProductDetailPage openProduct(Product product) {
-        // UiScrollable hands back the list itself when the text is never found, so confirm
-        // the product's title really is on screen before looking for its image.
-        scrollToText("productRV", product.title());
-        visible(AppiumBy.xpath("//*[@resource-id='" + PKG + ":id/titleTV' and @text='" + product.title() + "']"));
         // Title and image are siblings in the same card; the image is the tap target.
         By image = AppiumBy.xpath("//*[@resource-id='" + PKG + ":id/titleTV' and @text='"
                 + product.title() + "']/../*[@resource-id='" + PKG + ":id/productIV']");
+
+        // Scroll in short steps so the whole card (image and title) ends up on screen.
+        // A single long UiScrollable scroll can stop with the image clipped off the top.
+        WebElement list = visible(PRODUCT_LIST);
+        for (int step = 0; step < 12 && driver.findElements(image).isEmpty(); step++) {
+            boolean canScrollMore = (Boolean) driver.executeScript("mobile: scrollGesture", Map.of(
+                    "elementId", ((RemoteWebElement) list).getId(),
+                    "direction", "down",
+                    "percent", 0.25));
+            if (!canScrollMore && driver.findElements(image).isEmpty()) {
+                break;
+            }
+        }
+
         // After a scroll the list can still be settling, and the first tap only stops the fling.
         // Retry the tap a couple of times until the detail screen appears.
         ProductDetailPage detail = new ProductDetailPage();

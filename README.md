@@ -28,6 +28,20 @@ and publishes an Allure report on every run.
 app published for practising mobile test automation. It is downloaded at run time from its public releases
 and is not redistributed in this repository.
 
+## Defects found
+
+The demo app ships with deliberate bugs for testers to find. Running this suite on an emulator
+surfaced two of them:
+
+| Defect | How it shows up |
+| --- | --- |
+| Opening the 2nd product in the catalog crashes the app | "My Demo App keeps stopping" (a null entry in the product metadata) |
+| Opening any product below the 6th crashes the app | Same crash (the metadata array only has 6 entries) |
+
+The regression tests therefore open products from the first card, so they check the shopping flow
+rather than tripping over a known crash. The failure listener prints the on-screen elements to the
+build log, which is how these crashes were diagnosed straight from CI.
+
 ## Test coverage
 
 | Suite | Test | What it checks |

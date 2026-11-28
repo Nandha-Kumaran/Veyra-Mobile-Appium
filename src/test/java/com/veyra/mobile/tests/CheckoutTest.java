@@ -49,7 +49,7 @@ public class CheckoutTest extends BaseTest {
     @Test(groups = "regression", description = "Shipping address form blocks an empty submission")
     public void shippingAddressIsRequired() {
         CheckoutAddressPage address = launchApp()
-                .openProduct(Product.BOLT_TSHIRT)
+                .openProduct(Product.BACKPACK)
                 .addToCart()
                 .header.openCart()
                 .checkoutAsGuest()

@@ -28,7 +28,7 @@ public class CartTest extends BaseTest {
 
     @Test(groups = "regression", description = "Quantity chosen on the product page carries into the cart total")
     public void quantityIsReflectedInTotal() {
-        ProductDetailPage detail = launchApp().openProduct(Product.BIKE_LIGHT);
+        ProductDetailPage detail = launchApp().openProduct(Product.BACKPACK);
         BigDecimal unitPrice = detail.price();
 
         detail.increaseQuantity(2);
@@ -41,7 +41,7 @@ public class CartTest extends BaseTest {
 
     @Test(groups = "regression", description = "Quantity cannot go below zero, and Add to cart is disabled at zero")
     public void zeroQuantityDisablesAddToCart() {
-        ProductDetailPage detail = launchApp().openProduct(Product.ONESIE).decreaseQuantity(1);
+        ProductDetailPage detail = launchApp().openProduct(Product.BACKPACK).decreaseQuantity(1);
 
         assertThat(detail.quantity()).isZero();
         assertThat(detail.isAddToCartEnabled()).isFalse();
@@ -49,7 +49,7 @@ public class CartTest extends BaseTest {
 
     @Test(groups = "regression", description = "Removing the only item empties the cart")
     public void removeItemEmptiesCart() {
-        CartPage cart = launchApp().openProduct(Product.FLEECE_JACKET).addToCart()
+        CartPage cart = launchApp().openProduct(Product.BACKPACK).addToCart()
                 .header.openCart()
                 .removeFirstItem();
 

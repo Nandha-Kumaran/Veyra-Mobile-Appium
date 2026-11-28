@@ -75,6 +75,12 @@ public abstract class BasePage {
 
     /** Scrolls the first scrollable container until the element with this resource id is on screen. */
     protected WebElement scrollToId(String resourceId) {
+        // Already on screen: no scroll needed. This also covers screens with no scrollable
+        // container, where UiScrollable would throw NoSuchElement.
+        List<WebElement> onScreen = driver.findElements(id(resourceId));
+        if (!onScreen.isEmpty() && onScreen.get(0).isDisplayed()) {
+            return onScreen.get(0);
+        }
         return driver.findElement(AppiumBy.androidUIAutomator(
                 "new UiScrollable(new UiSelector().scrollable(true).instance(0))"
                 + ".scrollIntoView(new UiSelector().resourceId(\"" + PKG + ":id/" + resourceId + "\"))"));

@@ -7,13 +7,13 @@
     <groupId>com.veyra</groupId>
     <artifactId>veyra-mobile-appium</artifactId>
     <version>1.0.0</version>
-    <name>Veyra Mobile Appium</name>
+    <name>Nivrelo Mobile Appium</name>
     <description>Showcase Android test automation framework: Java, Appium, TestNG, page objects, Allure.</description>
 
     <developers>
         <developer>
             <name>Nandha Kumar</name>
-            <organization>VEYRA</organization>
+            <organization>Nivrelo</organization>
             <roles><role>Founder</role></roles>
         </developer>
     </developers>

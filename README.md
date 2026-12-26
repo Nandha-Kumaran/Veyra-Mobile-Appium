@@ -2,7 +2,7 @@
 
 [![Android tests](https://github.com/Nandha-Kumaran/Veyra-Mobile-Appium/actions/workflows/android-tests.yml/badge.svg)](https://github.com/Nandha-Kumaran/Veyra-Mobile-Appium/actions/workflows/android-tests.yml)
 
-A showcase Android test automation framework built by **Nivrelo**, a QA and test automation consultancy.
+A showcase Android test automation framework built by **[Nivrelo](https://nivrelo.pages.dev/)**, a QA and test automation consultancy.
 It tests a real shopping app end to end on an Android emulator in GitHub Actions, with no physical devices,
 and publishes an Allure report on every run.
 
@@ -129,8 +129,9 @@ To add more Android versions, extend `matrix.api-level` in the workflow.
 
 Built by **Nandha Kumar**, Founder of [Nivrelo](https://nivrelo.pages.dev). The studio was called VEYRA until November 2026, so the repository and package names still use the old name.
 
-Nivrelo is a test automation consultancy. We build Playwright and Appium test suites, move Selenium suites
-to Playwright, set up frameworks and CI/CD, and maintain tests every month.
+Nivrelo is a test automation consultancy. We build [Playwright](https://nivrelo.pages.dev/playwright-testing/)
+and [Appium](https://nivrelo.pages.dev/appium-mobile-testing/) test suites, move
+[Selenium suites to Playwright](https://nivrelo.pages.dev/selenium-to-playwright/), set up frameworks and CI/CD, and maintain tests every month.
 
 ## Licence
 
